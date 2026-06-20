@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata Communications — Whatfix Solution Brief</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'DM Sans', sans-serif;
+background: #25223B;
+min-height: 100vh;
+padding: 2rem;
+}
+.toolbar {
+display: flex; align-items: center; justify-content: space-between;
+max-width: 860px; margin: 0 auto 1.5rem;
+}
+.toolbar .doc-meta h1 { font-size: 1rem; font-weight: 600; color: #FFFFFF; }
+.toolbar .doc-meta p  { font-size: .75rem; color: #8A8A9C; margin-top: .15rem; }
+.download-btn {
+background: #FF6B18; color: #fff; border: none;
+padding: .55rem 1.25rem; border-radius: 6px;
+font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 600;
+cursor: pointer; transition: opacity .2s;
+}
+.download-btn:hover { opacity: .88; }
+.page {
+max-width: 860px; margin: 0 auto;
+background: #F9F9F2; border-radius: 8px;
+padding: clamp(2rem, 5vw, 4rem);
+box-shadow: 0 4px 40px rgba(0,0,0,.4);
+color: #35324A;
+}
+.page h1 { font-size: 2rem; font-weight: 600; color: #FF6B18; line-height: 1.2; margin-bottom: .4rem; }
+.page .doc-subtitle { font-size: 1rem; font-weight: 300; color: #8A8A9C; margin-bottom: .35rem; }
+.page .doc-date { font-size: .78rem; color: #8A8A9C; margin-bottom: 1.75rem; }
+.accent-bar { width: 48px; height: 4px; background: #FF6B18; border-radius: 2px; margin: .75rem 0 1.75rem; }
+.page hr { border: none; border-top: 2px solid #E5E3DC; margin: 1.5rem 0; }
+.page h2 { font-size: 1.2rem; font-weight: 600; color: #25223B; margin: 1.75rem 0 .55rem; line-height: 1.3; }
+.page h3 { font-size: .95rem; font-weight: 600; color: #FF6B18; margin: 1rem 0 .35rem; }
+.page p  { font-size: .92rem; line-height: 1.75; color: #35324A; margin-bottom: .8rem; }
+.page ul, .page ol { padding-left: 1.4rem; margin-bottom: .85rem; }
+.page li { font-size: .92rem; line-height: 1.7; color: #35324A; margin-bottom: .35rem; }
+.callout {
+background: #FFE9DC; border-left: 4px solid #FF6B18;
+border-radius: 0 6px 6px 0; padding: .85rem 1.2rem;
+margin: 1.1rem 0;
+}
+.callout p { margin: 0; font-size: .88rem; font-style: italic; color: #35324A; }
+.page table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: .86rem; }
+.page thead th { background: #FF6B18; color: #FFFFFF; font-weight: 600; padding: .55rem .85rem; text-align: left; }
+.page tbody td { padding: .55rem .85rem; border-bottom: 1px solid #E5E3DC; color: #35324A; vertical-align: top; }
+.page tbody tr:nth-child(even) td { background: rgba(229,227,220,.25); }/* Scope grid */
+.scope-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: .75rem;
+margin: .9rem 0 1.1rem;
+}
+.scope-tile {
+background: #fff;
+border: 1px solid #E5E3DC;
+border-radius: 7px;
+padding: .85rem 1rem;
+}
+.scope-tile-label {
+font-size: .68rem; font-weight: 700; letter-spacing: .09em;
+text-transform: uppercase; color: #FF6B18; margin-bottom: .4rem;
+}
+.scope-tile ul { margin: 0; padding-left: 1.1rem; }
+.scope-tile li { font-size: .84rem; line-height: 1.6; color: #35324A; margin-bottom: .2rem; }/* Scenario cards */
+.scenario-card {
+border: 1px solid #E5E3DC;
+border-radius: 8px;
+overflow: hidden;
+margin: 1.25rem 0;
+}
+.scenario-header {
+background: #25223B;
+padding: .75rem 1.25rem;
+}
+.scenario-header .scenario-label {
+font-size: .7rem; font-weight: 600; letter-spacing: .08em;
+color: #FF6B18; text-transform: uppercase;
+}
+.scenario-header .scenario-title {
+font-size: 1rem; font-weight: 600; color: #FFFFFF; margin-top: .15rem;
+}
+.scenario-row {
+display: grid; grid-template-columns: 150px 1fr;
+border-bottom: 1px solid #E5E3DC;
+}
+.scenario-row:last-child { border-bottom: none; }
+.scenario-row-label {
+background: #F9F9F2;
+border-right: 1px solid #E5E3DC;
+padding: .85rem 1rem;
+font-size: .75rem; font-weight: 600;
+color: #8A8A9C; text-transform: uppercase; letter-spacing: .06em;
+}
+.scenario-row-content {
+padding: .75rem 1.25rem;
+background: #fff;
+}
+.scenario-row-content p { font-size: .88rem; line-height: 1.65; color: #35324A; margin: 0; }
+.scenario-row-content ul { margin: 0; padding-left: 1.2rem; }
+.scenario-row-content li { font-size: .88rem; line-height: 1.65; color: #35324A; margin-bottom: .25rem; }
+.outcome-pill {
+display: inline-block;
+background: #FFE9DC; color: #C04A00;
+font-size: .74rem; font-weight: 600;
+padding: .18rem .6rem; border-radius: 20px;
+margin: .2rem .2rem 0 0;
+}/* Use case blocks */
+.usecase-block {
+border: 1px solid #E5E3DC;
+border-radius: 8px;
+overflow: hidden;
+margin: 1rem 0;
+}
+.usecase-header {
+display: flex; align-items: center; gap: .75rem;
+padding: .65rem 1.1rem;
+background: #25223B;
+}
+.usecase-tag {
+font-size: .68rem; font-weight: 700; letter-spacing: .09em;
+color: #FF6B18; text-transform: uppercase;
+background: rgba(255,107,24,.15);
+padding: .2rem .6rem; border-radius: 4px;
+}
+.usecase-title {
+font-size: .95rem; font-weight: 600; color: #FFFFFF;
+}
+.usecase-inner {
+display: grid; grid-template-columns: 1fr 1fr;
+}
+.usecase-col {
+padding: .85rem 1.1rem;
+background: #fff;
+}
+.usecase-col:first-child {
+border-right: 1px solid #E5E3DC;
+background: #F9F9F2;
+}
+.usecase-col-label {
+font-size: .7rem; font-weight: 700; text-transform: uppercase;
+letter-spacing: .07em; color: #8A8A9C; margin-bottom: .45rem;
+}
+.usecase-col ul { margin: 0; padding-left: 1.1rem; }
+.usecase-col li { font-size: .85rem; line-height: 1.65; color: #35324A; margin-bottom: .3rem; }/* Differentiator pills row */
+.diff-row {
+display: flex; flex-wrap: wrap; gap: .5rem;
+margin: .5rem 0 .9rem;
+}
+.diff-pill {
+background: #25223B; color: #fff;
+font-size: .78rem; font-weight: 500;
+padding: .3rem .75rem; border-radius: 20px;
+border: 1px solid #35324A;
+}
+</style><script>window._BRAND_ORIGIN="https://enablenext-client.vercel.app";</script></head>
+<body><div class="toolbar">
+  <div class="doc-meta">
+    <h1>Tata Communications — Whatfix Solution Brief</h1>
+    <p>Whatfix · Prakhyat Singhal · June 2026</p>
+  </div>
+  <button class="download-btn" onclick="downloadDocx()">Download Word</button>
+</div><div class="page" id="doc-preview">  <h1>Tata Communications x Whatfix</h1>
+  <p class="doc-subtitle">Solution brief — Optimus portal digital adoption</p>
+  <p class="doc-date">Prepared by Prakhyat Singhal &nbsp;·&nbsp; Whatfix &nbsp;·&nbsp; June 19, 2026</p>
+  <div class="accent-bar"></div>  <hr>  <!-- 1. The Opportunity -->  <h2>1. The opportunity</h2>
+  <p>Tata Communications built <strong>TCX (Optimus)</strong> as a self-service portal for enterprise customers. They have invested in upgrading the UI, adding persona-based dashboards, an AI-powered chat interface, and responsive design. <strong>The portal exists. The investment is made. The problem is adoption.</strong> Despite continuous feature releases, the team has no visibility into whether customers are discovering or using what has been built — and no mechanism to proactively guide, re-engage, or measure them. They approached Whatfix to answer two questions: <em>are customers actually using Optimus?</em> And <em>what can we do to make sure they do?</em></p>  <h3>Pain points</h3>
+  <table>
+    <thead>
+      <tr><th>Pain point</th><th>What it means in practice</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>No visibility into how customers navigate Optimus</td>
+        <td>No data on which modules are used, where users drop off, or what journeys they take — decisions rely on assumptions</td>
+      </tr>
+      <tr>
+        <td>No structured onboarding for new portal users</td>
+        <td>New users explore Optimus without guidance; dependency on manual training</td>
+      </tr>
+      <tr>
+        <td>Guidance is fully reactive — user-initiated only</td>
+        <td>No proactive nudges; users raise support tickets for tasks they could complete independently</td>
+      </tr>
+      <tr>
+        <td>New features go unnoticed</td>
+        <td>Feature announcements rely on banners and emails outside the portal — not tied to in-app behaviour</td>
+      </tr>
+      <tr>
+        <td>Inactive users not re-engaged</td>
+        <td>Customers who haven't logged in for 20–25 days receive no automated outreach</td>
+      </tr>
+      <tr>
+        <td>10 existing Apti workflows to migrate</td>
+        <td>Current DAP is limited and reactive; migration effort is a barrier to switching</td>
+      </tr>
+      <tr>
+        <td>Microsoft-only organisation</td>
+        <td>Any integration must be Microsoft-ecosystem compatible — Google-based workarounds blocked by InfoSec</td>
+      </tr>
+    </tbody>
+  </table>  <hr>  <!-- 2. Scope -->  <h2>2. Scope</h2>
+  <div class="scope-grid">
+    <div class="scope-tile">
+      <div class="scope-tile-label">Application</div>
+      <ul>
+        <li>TCX (Optimus) — customer-facing web portal</li>
+      </ul>
+    </div>
+    <div class="scope-tile">
+      <div class="scope-tile-label">Modules in scope</div>
+      <ul>
+        <li>Ordering</li>
+        <li>Inventory</li>
+        <li>Billing &amp; Invoice</li>
+        <li>Support &amp; Maintenance</li>
+        <li>Reports</li>
+      </ul>
+    </div>
+    <div class="scope-tile">
+      <div class="scope-tile-label">End users</div>
+      <ul>
+        <li>CXO profile</li>
+        <li>Procurement users</li>
+        <li>NOC / IT engineers</li>
+      </ul>
+    </div>
+    <div class="scope-tile">
+      <div class="scope-tile-label">User type</div>
+      <ul>
+        <li>External — enterprise customers of Tata Communications</li>
+      </ul>
+    </div>
+    <div class="scope-tile">
+      <div class="scope-tile-label">Processes covered</div>
+      <ul>
+        <li>Ordering and buying journeys</li>
+        <li>Service delivery and implementation tracking</li>
+        <li>Lifecycle management, change orders, and support</li>
+      </ul>
+    </div>
+    <div class="scope-tile">
+      <div class="scope-tile-label">Use case type</div>
+      <ul>
+        <li>External CX portal adoption</li>
+        <li>Customer self-service enablement</li>
+      </ul>
+    </div>
+  </div>  <hr>  <!-- 3. Know your room -->  <h2>3. Know your room</h2>
+  <table>
+    <thead>
+      <tr><th>Stakeholder</th><th>Role</th><th>Primary interest</th><th>Watch out for</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Siddhartha Dasgupta</strong></td>
+        <td>Portal product lead — primary contact</td>
+        <td>Adoption analytics, proactive nudges, contextual AI assistance, re-engagement of inactive users</td>
+        <td>Wants outcomes-led storytelling, not feature walkthroughs. Already has basic DAP — needs clear differentiation</td>
+      </tr>
+      <tr>
+        <td><strong>Ashish Gaikwad</strong></td>
+        <td>Digital product owner — bridge between product and dev</td>
+        <td>Technical feasibility, plugin integration, framework compatibility, deployment approach</td>
+        <td>Will scrutinise page load impact, data storage, and browser support. Champion if technically satisfied</td>
+      </tr>
+      <tr>
+        <td><strong>Rajesh Nehru</strong></td>
+        <td>Dev team</td>
+        <td>Application performance, data privacy, security of external data sources</td>
+        <td>Raised concerns about slowdown and data handling in Mar 27 demo — needs SOC 2 and on-prem clarity upfront</td>
+      </tr>
+      <tr>
+        <td><strong>CK / Jay / Sunandan</strong></td>
+        <td>Senior leadership / steering committee</td>
+        <td>Business ROI, portal adoption metrics, competitive positioning of Optimus</td>
+        <td>Distributed across Pune, Chennai, Mumbai — scheduling is a constraint. Demo must be crisp and outcome-led</td>
+      </tr>
+    </tbody>
+  </table>  <hr>  <!-- 4. What a winning demo proves -->  <h2>4. What a winning demo proves</h2>
+  <div class="callout">
+    <p>The demo must answer one leadership question: "Can Whatfix turn Optimus from a passive portal into an intelligent, self-guiding experience — and can we measure the impact?"</p>
+  </div>
+  <ul>
+    <li><strong>Guidance works contextually</strong> — nudges fire based on the specific page, service ID, or user action; not generically</li>
+    <li><strong>Analytics give actionable visibility</strong> — leadership can see exactly where customers drop off, what journeys they prefer, and which features go undiscovered</li>
+    <li><strong>The platform scales without heavy IT effort</strong> — content is authored once and published across formats; Microsoft integrations satisfy InfoSec requirements</li>
+  </ul>  <hr>  <!-- 5. The two scenarios -->  <h2>5. The two scenarios to demo</h2>  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-label">Scenario A</div>
+      <div class="scenario-title">From zero to confident user</div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Context</div>
+      <div class="scenario-row-content">
+        <p>A newly onboarded enterprise customer user logs into Optimus for the first time with no prior training or documentation.</p>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">What Whatfix does</div>
+      <div class="scenario-row-content">
+        <ul>
+          <li>Personalised welcome popup auto-launches a role-based guided tour of Inventory, Reports, Service Requests, and Billing</li>
+          <li>A pulsating beacon highlights newly released capabilities on tour completion — no email or webinar required</li>
+          <li>Structured Task List drives the learning journey: Week 1 on Inventory and Reports, Week 2 on Service Requests and Change Management; tasks unlock sequentially</li>
+          <li>Administrators monitor completion in analytics and intervene proactively where users stall</li>
+          <li>Self Help surfaces relevant PDFs, videos, and the Guidance AI agent when users have questions</li>
+          <li>On the GVPN Inventory page, Whatfix detects page context and proactively prompts action on a specific Service ID</li>
+          <li>On the IAS page, users choose between a guided workflow or the AI assistant — supporting both interaction modes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Business outcomes</div>
+      <div class="scenario-row-content">
+        <p>
+          <span class="outcome-pill">Reduce time-to-productivity</span>
+          <span class="outcome-pill">Eliminate manual training dependency</span>
+          <span class="outcome-pill">Shift reactive ticket creation to self-service</span>
+          <span class="outcome-pill">Drive Optimus AI chat adoption</span>
+          <span class="outcome-pill">Consistent onboarding at scale</span>
+        </p>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Modules shown</div>
+      <div class="scenario-row-content">
+        <p>DAP — Flows, Task Lists, Beacons, Smart Tips, Self Help, Guidance AI agent</p>
+      </div>
+    </div>
+  </div>  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-label">Scenario B</div>
+      <div class="scenario-title">Leadership sees what customers actually do</div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Context</div>
+      <div class="scenario-row-content">
+        <p>Tata Communications leadership wants to understand how customers engage with Optimus and use that data to make informed decisions about feature prioritisation and portal improvements.</p>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">What Whatfix does</div>
+      <div class="scenario-row-content">
+        <ul>
+          <li>User journey maps reveal the most common paths customers take to reach a specific endpoint in Optimus</li>
+          <li>Funnel analysis on Billing Ticket Search shows exactly which step causes the majority of users to abandon</li>
+          <li>Dynamic cohort created from users who dropped off — Whatfix automatically targets them with guidance or a survey; list refreshes as users complete the task</li>
+          <li>Cohort analysis surfaces how newly onboarded users behave differently from experienced administrators</li>
+          <li>Trend Insights reveal the most frequently asked questions submitted to the Optimus AI assistant — uncovering unmet needs and knowledge gaps</li>
+          <li>AI-generated summaries automatically explain key patterns and recommendations — no deep analytics expertise required</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Business outcomes</div>
+      <div class="scenario-row-content">
+        <p>
+          <span class="outcome-pill">Replace gut-feel with behavioural data</span>
+          <span class="outcome-pill">Reduce support costs by fixing friction points</span>
+          <span class="outcome-pill">Prioritise UI upgrade roadmap with evidence</span>
+          <span class="outcome-pill">Design targeted interventions by user segment</span>
+          <span class="outcome-pill">Uncover unmet feature needs</span>
+        </p>
+      </div>
+    </div>
+    <div class="scenario-row">
+      <div class="scenario-row-label">Modules shown</div>
+      <div class="scenario-row-content">
+        <p>Product Analytics — User Journeys, Funnels, Cohorts, Trend Insights, AI-generated summaries</p>
+      </div>
+    </div>
+  </div>  <hr>  <!-- 6. How Whatfix solves it -->  <h2>6. How Whatfix solves it</h2>  <div class="usecase-block">
+    <div class="usecase-header">
+      <span class="usecase-tag">Use case 1</span>
+      <span class="usecase-title">Onboarding</span>
+    </div>
+    <div class="usecase-inner">
+      <div class="usecase-col">
+        <div class="usecase-col-label">Pain points addressed</div>
+        <ul>
+          <li>No structured journey for new portal users — manual training dependency</li>
+          <li>New users explore Optimus without guidance, missing key modules</li>
+          <li>Admins have no visibility into where new users stall or drop off</li>
+        </ul>
+      </div>
+      <div class="usecase-col">
+        <div class="usecase-col-label">Whatfix solution</div>
+        <ul>
+          <li>Role-based welcome popup and guided tour auto-launches on first login</li>
+          <li>Task Lists structure learning across Week 1 (Inventory, Reports) and Week 2 (Service Requests, Change Management); tasks unlock sequentially</li>
+          <li>Admin analytics show completion and flag users who need intervention</li>
+          <li>Apti workflow migration via Fast Track programme — SCORM compliant</li>
+        </ul>
+        <div class="usecase-col-label" style="margin-top:.75rem;">Why Whatfix</div>
+        <div class="diff-row">
+          <span class="diff-pill">Structured learning paths — not just one-time tours</span>
+          <span class="diff-pill">Admin-level adoption visibility out of the box</span>
+          <span class="diff-pill">Fast Track migration from Apti — no rebuild from scratch</span>
+        </div>
+      </div>
+    </div>
+  </div>  <div class="usecase-block">
+    <div class="usecase-header">
+      <span class="usecase-tag">Use case 2</span>
+      <span class="usecase-title">Continuous enablement</span>
+    </div>
+    <div class="usecase-inner">
+      <div class="usecase-col">
+        <div class="usecase-col-label">Pain points addressed</div>
+        <ul>
+          <li>New features released but go unnoticed — banners and emails not effective</li>
+          <li>Customers inactive for 20–25 days not re-engaged</li>
+          <li>Guidance is reactive only — no proactive nudges based on context or external data</li>
+          <li>Users raise tickets for tasks achievable through self-service</li>
+        </ul>
+      </div>
+      <div class="usecase-col">
+        <div class="usecase-col-label">Whatfix solution</div>
+        <ul>
+          <li>Beacons and announcement pop-ups fire on relevant pages post-release</li>
+          <li>Microsoft Power Automate triggers re-engagement emails for users inactive for 20–25 days</li>
+          <li>Contextual nudges on GVPN Inventory prompt change orders or service requests based on page and Service ID</li>
+          <li>API-based triggers fire nudges from external data — e.g. bandwidth utilisation nearing threshold</li>
+          <li>Self Help and Guidance AI agent deflect support tickets at the moment of confusion</li>
+        </ul>
+        <div class="usecase-col-label" style="margin-top:.75rem;">Why Whatfix</div>
+        <div class="diff-row">
+          <span class="diff-pill">Proactive nudges — not reactive only</span>
+          <span class="diff-pill">API-driven contextual triggers from external data</span>
+          <span class="diff-pill">Native Microsoft ecosystem fit — Power Automate, SharePoint</span>
+        </div>
+      </div>
+    </div>
+  </div>  <div class="usecase-block">
+    <div class="usecase-header">
+      <span class="usecase-tag">Use case 3</span>
+      <span class="usecase-title">Optimisation</span>
+    </div>
+    <div class="usecase-inner">
+      <div class="usecase-col">
+        <div class="usecase-col-label">Pain points addressed</div>
+        <ul>
+          <li>No visibility into navigation paths, module engagement, or drop-off points</li>
+          <li>Roadmap and UI upgrade decisions made without behavioural data</li>
+          <li>No way to identify which customer segments need targeted intervention</li>
+          <li>Optimus AI chat interface built — but adoption is unknown</li>
+        </ul>
+      </div>
+      <div class="usecase-col">
+        <div class="usecase-col-label">Whatfix solution</div>
+        <ul>
+          <li>User journey maps and funnel analysis reveal where customers abandon tasks — e.g. Billing Ticket Search</li>
+          <li>Dynamic cohorts automatically target users who drop off with guidance or surveys</li>
+          <li>Trend Insights surface the most frequently asked questions to the Optimus AI assistant</li>
+          <li>AI-generated summaries translate behavioural data into actionable recommendations for leadership</li>
+        </ul>
+        <div class="usecase-col-label" style="margin-top:.75rem;">Why Whatfix</div>
+        <div class="diff-row">
+          <span class="diff-pill">DAP + Analytics in one platform — no stitched tools</span>
+          <span class="diff-pill">Measure → guide → measure loop, closed natively</span>
+          <span class="diff-pill">AI-generated insights — no analytics expertise needed</span>
+        </div>
+      </div>
+    </div>
+  </div>  <hr>  <!-- 7. Objections -->  <h2>7. Likely objections and responses</h2>
+  <table>
+    <thead>
+      <tr><th>Objection</th><th>Response</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"We already have a basic DAP — what does Whatfix add?"</td>
+        <td>The existing tool is reactive — user-initiated only. Whatfix adds proactive, context-aware nudges triggered by page, element click, or external API data. Combined with Product Analytics and AI authoring, it closes the full loop: measure → act → measure again.</td>
+      </tr>
+      <tr>
+        <td>"We are Microsoft-only. Google integrations are not acceptable."</td>
+        <td>Confirmed and addressed. Re-engagement workflow uses Microsoft Power Automate / Azure Logic Apps. SharePoint and Confluence are supported as Guidance Agent repositories. No Google dependency anywhere in the architecture.</td>
+      </tr>
+      <tr>
+        <td>"Will Whatfix slow down Optimus?"</td>
+        <td>Whatfix loads asynchronously and the embed is 1–1.5 MB. It does not block page rendering. Validated with Rajesh and Ashish in the Mar 27 demo session.</td>
+      </tr>
+      <tr>
+        <td>"Where does our customer data get stored?"</td>
+        <td>Three options: Whatfix cloud (SOC 2 Type II, GDPR compliant), self-hosted, or on-premise. No customer PII leaves the chosen boundary. Security documentation available for InfoSec review.</td>
+      </tr>
+      <tr>
+        <td>"Can Whatfix track page load times and compare against benchmarks?"</td>
+        <td>Whatfix tracks user behaviour, not system-level performance metrics. Page load monitoring is on the product roadmap (Q2/Q3). Session recording can identify patterns where users appear to wait and abandon in the interim.</td>
+      </tr>
+      <tr>
+        <td>"Nudges need to reference specific Service IDs from our backend."</td>
+        <td>Supported via API integration — Whatfix pulls contextual data (service ID, utilisation %) from Tata's systems and uses it as a trigger or display variable. Confirmed feasible in Mar 27 and Jun 16 sessions.</td>
+      </tr>
+    </tbody>
+  </table>  <hr>  <!-- 8. Proof points & next steps -->  <h2>8. Proof points and next step</h2>  <h3>Proof points to reference</h3>
+  <ul>
+    <li>SOC 2 Type II certified, GDPR and CCPA compliant — directly addresses Rajesh and InfoSec concerns</li>
+    <li>Asynchronous loading, 1–1.5 MB embed — no application performance impact, validated Mar 27</li>
+    <li>Supports web application deployment via JS snippet or browser extension — confirmed feasible on Optimus in Jan call</li>
+    <li>40+ language support — relevant for Tata Communications' global enterprise customer base</li>
+    <li>Trusted by 150+ Fortune 1000 companies — use masked telecom case study with adoption metrics as requested by Siddhartha in Apr 10 session</li>
+    <li>Fast Track migration programme for Apti workflows — SCORM compliant</li>
+    <li>API integration for external data triggers confirmed feasible — Mar 27 and Jun 16 sessions</li>
+  </ul>  <h3>Competitor context</h3>
+  <p>Tata Communications has a basic DAP already in place and Apti confirmed for 10 workflows. Ashish Gaikwad explicitly mentioned evaluating other tools in the market. Positioning angle: existing tooling is reactive and lacks the analytics layer and Microsoft ecosystem fit. Whatfix differentiates on the <strong>combined DAP + Product Analytics suite</strong>, contextual API-driven nudges, and AI guidance and authoring agents — not available at parity in point solutions.</p>  <h3>Agreed next step</h3>
+  <div class="callout">
+    <p>Senior leadership demo has taken place (Jun 2026) and was well received. Immediate next step: share meeting recording with Siddhartha, send published telecom case study with adoption numbers, confirm Microsoft Power Automate compatibility for inactive user re-engagement, and schedule procurement alignment call with Siddhartha's senior leads.</p>
+  </div></div><script>
+const DOC = {
+  title: "Tata Communications x Whatfix — Solution Brief",
+  subtitle: "Optimus portal digital adoption",
+  author: "Prakhyat Singhal",
+  date: "June 19, 2026",
+  sections: [
+    { type: "heading1", text: "1. The opportunity" },
+    { type: "paragraph", text: "Tata Communications built TCX (Optimus) as a self-service portal for enterprise customers. They have invested in upgrading the UI, adding persona-based dashboards, an AI-powered chat interface, and responsive design. The portal exists. The investment is made. The problem is adoption. Despite continuous feature releases, the team has no visibility into whether customers are discovering or using what has been built — and no mechanism to proactively guide, re-engage, or measure them. They approached Whatfix to answer two questions: are customers actually using Optimus? And what can we do to make sure they do?" },
+    { type: "heading2", text: "Pain points" },
+    { type: "bullets", items: [
+      "No visibility into how customers navigate Optimus — no data on which modules are used, where users drop off, or what journeys they take",
+      "No structured onboarding for new portal users — dependency on manual training",
+      "Guidance is fully reactive — no proactive nudges; users raise support tickets for tasks they could complete independently",
+      "New features go unnoticed — announcements rely on banners and emails outside the portal",
+      "Inactive users not re-engaged — customers who haven't logged in for 20–25 days receive no automated outreach",
+      "10 existing Apti workflows to migrate — migration effort is a barrier to switching",
+      "Microsoft-only organisation — Google-based workarounds blocked by InfoSec"
+    ]},
+    { type: "divider" },
+    { type: "heading1", text: "2. Scope" },
+    { type: "paragraph", text: "Application: TCX (Optimus) — customer-facing web portal." },
+    { type: "paragraph", text: "Modules in scope: Ordering, Inventory, Billing & Invoice, Support & Maintenance, Reports." },
+    { type: "paragraph", text: "End users: CXO profile, Procurement users, NOC / IT engineers — external enterprise customers of Tata Communications." },
+    { type: "paragraph", text: "Processes covered: Ordering and buying journeys; service delivery and implementation tracking; lifecycle management, change orders, and support." },
+    { type: "paragraph", text: "Use case type: External CX portal adoption and customer self-service enablement." },
+    { type: "divider" },
+    { type: "heading1", text: "3. Know your room" },
+    { type: "paragraph", text: "Siddhartha Dasgupta (Portal product lead, primary contact): Adoption analytics, proactive nudges, contextual AI assistance, re-engagement of inactive users. Wants outcomes-led storytelling — already has basic DAP, needs to see differentiation." },
+    { type: "paragraph", text: "Ashish Gaikwad (Digital product owner): Technical feasibility, plugin integration, framework compatibility. Will scrutinise page load impact, data storage, browser support. Champion if technically satisfied." },
+    { type: "paragraph", text: "Rajesh Nehru (Dev team): Application performance, data privacy, security of external data sources. Raised concerns in Mar 27 demo — needs SOC 2 and on-prem clarity upfront." },
+    { type: "paragraph", text: "CK / Jay / Sunandan (Senior leadership / steering committee): Business ROI, portal adoption metrics, competitive positioning of Optimus. Distributed across Pune, Chennai, Mumbai — demo must be crisp and outcome-led." },
+    { type: "divider" },
+    { type: "heading1", text: "4. What a winning demo proves" },
+    { type: "callout", text: "The demo must answer one leadership question: 'Can Whatfix turn Optimus from a passive portal into an intelligent, self-guiding experience — and can we measure the impact?'" },
+    { type: "bullets", items: [
+      "Guidance works contextually — nudges fire based on the specific page, service ID, or user action; not generically",
+      "Analytics give actionable visibility — leadership can see exactly where customers drop off, what journeys they prefer, and which features go undiscovered",
+      "The platform scales without heavy IT effort — content is authored once; Microsoft integrations satisfy InfoSec requirements"
+    ]},
+    { type: "divider" },
+    { type: "heading1", text: "5. The two scenarios to demo" },
+    { type: "heading2", text: "Scenario A — From zero to confident user" },
+    { type: "bullets", items: [
+      "Personalised welcome popup auto-launches a role-based guided tour of Inventory, Reports, Service Requests, and Billing",
+      "A pulsating beacon highlights newly released capabilities on tour completion",
+      "Structured Task List: Week 1 on Inventory and Reports, Week 2 on Service Requests and Change Management",
+      "Administrators monitor completion and intervene proactively where users stall",
+      "Self Help surfaces PDFs, videos, and the Guidance AI agent on demand",
+      "GVPN Inventory page — Whatfix detects context and proactively prompts action on a specific Service ID",
+      "IAS page — users choose between a guided workflow or the AI assistant"
+    ]},
+    { type: "heading2", text: "Scenario B — Leadership sees what customers actually do" },
+    { type: "bullets", items: [
+      "User journey maps reveal the most common paths customers take within Optimus",
+      "Funnel analysis on Billing Ticket Search shows exactly where users abandon",
+      "Dynamic cohort targets users who dropped off with guidance or a survey — auto-refreshes",
+      "Cohort analysis shows how newly onboarded users differ from experienced administrators",
+      "Trend Insights surface most frequently asked questions to the Optimus AI assistant",
+      "AI-generated summaries explain key patterns and recommendations for leadership"
+    ]},
+    { type: "divider" },
+    { type: "heading1", text: "6. How Whatfix solves it" },
+    { type: "heading2", text: "Use case 1 — Onboarding" },
+    { type: "paragraph", text: "Pain points: No structured journey for new users. Manual training dependency. No admin visibility into where users stall." },
+    { type: "paragraph", text: "Solution: Role-based guided tour on first login. Sequential Task Lists across Week 1 and Week 2. Admin analytics flag users who need intervention. Apti migration via Fast Track — SCORM compliant." },
+    { type: "paragraph", text: "Why Whatfix: Structured learning paths, not just one-time tours. Admin-level adoption visibility out of the box. Fast Track migration from Apti — no rebuild from scratch." },
+    { type: "heading2", text: "Use case 2 — Continuous enablement" },
+    { type: "paragraph", text: "Pain points: New features go unnoticed. Inactive users not re-engaged. Guidance is reactive only. Users raise tickets for self-serviceable tasks." },
+    { type: "paragraph", text: "Solution: Beacons and pop-ups fire on relevant pages post-release. Microsoft Power Automate triggers re-engagement emails. Contextual nudges on GVPN Inventory based on page and Service ID. API-based triggers fire from external data such as bandwidth utilisation. Self Help and Guidance AI agent deflect tickets at the moment of confusion." },
+    { type: "paragraph", text: "Why Whatfix: Proactive nudges, not reactive only. API-driven contextual triggers from external data. Native Microsoft ecosystem fit — Power Automate, SharePoint." },
+    { type: "heading2", text: "Use case 3 — Optimisation" },
+    { type: "paragraph", text: "Pain points: No visibility into navigation paths or drop-off points. Roadmap decisions made without data. No way to segment users for targeted intervention." },
+    { type: "paragraph", text: "Solution: User journey maps and funnel analysis show where customers abandon tasks. Dynamic cohorts auto-target drop-off users. Trend Insights surface knowledge gaps via AI assistant query analysis. AI-generated summaries give leadership actionable recommendations." },
+    { type: "paragraph", text: "Why Whatfix: DAP and Analytics in one platform — no stitched tools. Measure, guide, measure loop closed natively. AI-generated insights — no analytics expertise needed." },
+    { type: "divider" },
+    { type: "heading1", text: "7. Likely objections and responses" },
+    { type: "paragraph", text: "'We already have a basic DAP': Existing tool is reactive. Whatfix adds proactive nudges via page, click, or API triggers — plus Product Analytics and AI authoring: measure, act, measure again." },
+    { type: "paragraph", text: "'We are Microsoft-only': Microsoft Power Automate / Azure Logic Apps for re-engagement. SharePoint and Confluence for Guidance Agent repositories. No Google dependency." },
+    { type: "paragraph", text: "'Will Whatfix slow down Optimus?': Asynchronous loading, 1–1.5 MB embed. Validated with Rajesh in Mar 27 session." },
+    { type: "paragraph", text: "'Where does customer data get stored?': Whatfix cloud (SOC 2 Type II, GDPR compliant), self-hosted, or on-premise." },
+    { type: "paragraph", text: "'Can Whatfix track page load times?': User behaviour tracking only — not system-level metrics. Page load on roadmap Q2/Q3." },
+    { type: "paragraph", text: "'Nudges need to reference specific Service IDs': Supported via API integration. Confirmed feasible in Mar 27 and Jun 16 sessions." },
+    { type: "divider" },
+    { type: "heading1", text: "8. Proof points and next step" },
+    { type: "bullets", items: [
+      "SOC 2 Type II certified, GDPR and CCPA compliant",
+      "Asynchronous loading, 1–1.5 MB embed — no performance impact, validated Mar 27",
+      "Web application deployment via JS snippet or browser extension — confirmed feasible on Optimus",
+      "40+ language support — relevant for Tata Communications' global enterprise customer base",
+      "Trusted by 150+ Fortune 1000 companies — masked telecom case study with adoption metrics available",
+      "Fast Track migration programme for Apti workflows — SCORM compliant",
+      "API integration for external data triggers — confirmed feasible in Mar 27 and Jun 16 sessions"
+    ]},
+    { type: "heading2", text: "Competitor context" },
+    { type: "paragraph", text: "Tata Communications has a basic DAP already in place and Apti confirmed for 10 workflows. Ashish Gaikwad mentioned evaluating other tools. Positioning angle: existing tooling is reactive and lacks the analytics layer and Microsoft ecosystem fit. Whatfix differentiates on the combined DAP + Product Analytics suite, contextual API-driven nudges, and AI guidance and authoring agents." },
+    { type: "heading2", text: "Agreed next step" },
+    { type: "callout", text: "Senior leadership demo has taken place (Jun 2026) and was well received. Immediate next step: share meeting recording with Siddhartha, send published telecom case study with adoption numbers, confirm Microsoft Power Automate compatibility for inactive user re-engagement, and schedule procurement alignment call with Siddhartha's senior leads." }
+  ]
+};
+
+async function downloadDocx() {
+  const { Document, Packer, Paragraph, TextRun, HeadingLevel, BorderStyle, ShadingType } = docx;
+  const FONT = 'Calibri';
+  const children = [];
+
+  children.push(
+    new Paragraph({ children: [new TextRun({ text: DOC.title, bold: true, size: 52, color: 'FF6B18', font: FONT })], spacing: { after: 120 } }),
+    new Paragraph({ children: [new TextRun({ text: DOC.subtitle, size: 24, color: '8A8A9C', font: FONT })], spacing: { after: 80 } }),
+    new Paragraph({ children: [new TextRun({ text: `Prepared by ${DOC.author}  ·  Whatfix  ·  ${DOC.date}`, size: 18, color: '8A8A9C', font: FONT })], spacing: { after: 300 }, border: { bottom: { color: 'FF6B18', size: 12, style: BorderStyle.SINGLE, space: 8 } } })
+  );
+
+  DOC.sections.forEach(sec => {
+    if (sec.type === 'heading1') {
+      children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: sec.text, bold: true, size: 32, color: '25223B', font: FONT })], spacing: { before: 400, after: 120 } }));
+    } else if (sec.type === 'heading2') {
+      children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: sec.text, bold: true, size: 24, color: 'FF6B18', font: FONT })], spacing: { before: 240, after: 80 } }));
+    } else if (sec.type === 'paragraph') {
+      children.push(new Paragraph({ children: [new TextRun({ text: sec.text, size: 22, color: '35324A', font: FONT })], spacing: { after: 160 } }));
+    } else if (sec.type === 'callout') {
+      children.push(new Paragraph({ children: [new TextRun({ text: sec.text, italics: true, size: 21, color: '35324A', font: FONT })], spacing: { after: 160, before: 80 }, shading: { type: ShadingType.CLEAR, fill: 'FFE9DC' }, border: { left: { color: 'FF6B18', size: 16, style: BorderStyle.SINGLE, space: 8 } }, indent: { left: 240 } }));
+    } else if (sec.type === 'bullets') {
+      (sec.items || []).forEach(item => {
+        children.push(new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: item, size: 22, color: '35324A', font: FONT })], spacing: { after: 80 } }));
+      });
+    } else if (sec.type === 'divider') {
+      children.push(new Paragraph({ border: { bottom: { color: 'E5E3DC', size: 6, style: BorderStyle.SINGLE, space: 4 } }, spacing: { before: 200, after: 200 }, children: [] }));
+    }
+  });
+
+  const doc = new Document({ creator: 'Whatfix', title: DOC.title, sections: [{ children }] });
+  const blob = await Packer.toBlob(doc);
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'tata-communications-whatfix-solution-brief.docx' });
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+window.addEventListener('message', function(e) {
+  if (!e.data || e.data.type !== 'artifact-download-request') return;
+  if (typeof window[e.data.fn] !== 'function') return;
+  var src = e.source || window.parent;
+  var blobs = new Map();
+  var origCreate = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = function(b) { var u = origCreate(b); if (b instanceof Blob) blobs.set(u, b); return u; };
+  var origClick = HTMLElement.prototype.click;
+  HTMLElement.prototype.click = function() {
+    if (this.tagName === 'A' && this.download && this.href && this.href.indexOf('blob:') === 0) {
+      var blob = blobs.get(this.href);
+      if (blob) {
+        var fn = this.download; var mime = blob.type || 'application/octet-stream';
+        var r = new FileReader();
+        r.onload = function() { src.postMessage({ type: 'artifact-download', filename: fn, data: r.result.split(',')[1], mimeType: mime }, '*'); URL.createObjectURL = origCreate; HTMLElement.prototype.click = origClick; };
+        r.readAsDataURL(blob); return;
+      }
+    }
+    origClick.call(this);
+  };
+  try { window[e.data.fn](); } catch(err) { URL.createObjectURL = origCreate; HTMLElement.prototype.click = origClick; }
+});
+</script></body>
+</html>
